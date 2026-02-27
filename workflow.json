@@ -1,0 +1,165 @@
+{
+  "app_name": "BIZAGENT AI",
+  "pattern": "manager-subagent",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Pipeline Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bdaaf40701c5b151fcb"
+      },
+      {
+        "id": "planner_agent",
+        "type": "Agent",
+        "label": "Planner Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20ba7af40701c5b151fc5"
+      },
+      {
+        "id": "data_analyst_agent",
+        "type": "Agent",
+        "label": "Data Analyst Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20ba8becfa8a67215cba0"
+      },
+      {
+        "id": "execution_agent",
+        "type": "Agent",
+        "label": "Execution Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20bbbbecfa8a67215cba2"
+      },
+      {
+        "id": "critic_agent",
+        "type": "Agent",
+        "label": "Critic Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a20ba8af40701c5b151fc7"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Pipeline Result",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "planner_agent" },
+      { "source": "manager_agent", "target": "data_analyst_agent" },
+      { "source": "manager_agent", "target": "execution_agent" },
+      { "source": "manager_agent", "target": "critic_agent" },
+      { "source": "manager_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69a20bdaaf40701c5b151fcb",
+      "name": "Pipeline Coordinator",
+      "type": "manager",
+      "role": "Pipeline Orchestration Manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a20ba7af40701c5b151fc5",
+        "69a20ba8becfa8a67215cba0",
+        "69a20bbbbecfa8a67215cba2",
+        "69a20ba8af40701c5b151fc7"
+      ],
+      "tools": [],
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      }
+    },
+    {
+      "agent_id": "69a20ba7af40701c5b151fc5",
+      "name": "Planner Agent",
+      "type": "sub-agent",
+      "role": "Business Problem Analyzer and Strategic Planner",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "tools": [],
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "multilingual": true,
+        "supported_languages": ["English", "Hindi", "Telugu", "Tamil", "Kannada", "Malayalam", "Bengali"]
+      }
+    },
+    {
+      "agent_id": "69a20ba8becfa8a67215cba0",
+      "name": "Data Analyst Agent",
+      "type": "sub-agent",
+      "role": "Business Data Analyst",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "chart_generation": true,
+        "chart_types": ["line", "bar", "pie"]
+      }
+    },
+    {
+      "agent_id": "69a20bbbbecfa8a67215cba2",
+      "name": "Execution Agent",
+      "type": "sub-agent",
+      "role": "Business Action Executor",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"]
+        }
+      ],
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "email": true,
+        "simulation_mode": true
+      }
+    },
+    {
+      "agent_id": "69a20ba8af40701c5b151fc7",
+      "name": "Critic Agent",
+      "type": "sub-agent",
+      "role": "Quality Assurance and Verification Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "verification": true,
+        "retry_management": true
+      }
+    }
+  ]
+}

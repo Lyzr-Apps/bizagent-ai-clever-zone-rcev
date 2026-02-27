@@ -1,0 +1,97 @@
+{
+  "app_name": "BIZAGENT AI",
+  "pattern": "manager-subagent",
+  "agents": {
+    "pipeline_coordinator": {
+      "agent_id": "69a20bdaaf40701c5b151fcb",
+      "name": "Pipeline Coordinator",
+      "type": "manager",
+      "description": "Orchestrates the Planner, Data Analyst, Execution, and Critic pipeline sequentially. Routes user input and dataset through each sub-agent in order and aggregates the final verified result.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a20ba7af40701c5b151fc5",
+        "69a20ba8becfa8a67215cba0",
+        "69a20bbbbecfa8a67215cba2",
+        "69a20ba8af40701c5b151fc7"
+      ],
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "planner_agent": {
+      "agent_id": "69a20ba7af40701c5b151fc5",
+      "name": "Planner Agent",
+      "type": "sub-agent",
+      "description": "Understands business problems from text/voice in 7 languages (English, Hindi, Telugu, Tamil, Kannada, Malayalam, Bengali). Detects user intent, checks if dataset exists, and creates a logical step-by-step execution plan.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "data_analyst_agent": {
+      "agent_id": "69a20ba8becfa8a67215cba0",
+      "name": "Data Analyst Agent",
+      "type": "sub-agent",
+      "description": "Analyzes uploaded datasets for trends, comparisons, customer segmentation, performance metrics. Generates chart specifications and simple non-technical explanations.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "execution_agent": {
+      "agent_id": "69a20bbbbecfa8a67215cba2",
+      "name": "Execution Agent",
+      "type": "sub-agent",
+      "description": "Executes planned actions including sending emails, SMS, WhatsApp messages via backend APIs. Automatically appends company branding to all messages.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    "critic_agent": {
+      "agent_id": "69a20ba8af40701c5b151fc7",
+      "name": "Critic Agent",
+      "type": "sub-agent",
+      "description": "Verifies all execution results, detects failures, suggests retries, and confirms final success. Produces a completion summary.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  },
+  "primary_agent_id": "69a20bdaaf40701c5b151fcb",
+  "all_agent_ids": [
+    "69a20bdaaf40701c5b151fcb",
+    "69a20ba7af40701c5b151fc5",
+    "69a20ba8becfa8a67215cba0",
+    "69a20bbbbecfa8a67215cba2",
+    "69a20ba8af40701c5b151fc7"
+  ]
+}

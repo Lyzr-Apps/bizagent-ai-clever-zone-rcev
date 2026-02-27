@@ -1,0 +1,174 @@
+{
+  "agent_name": "Pipeline Coordinator",
+  "agent_id": "69a20bdaaf40701c5b151fcb",
+  "description": "Orchestrates the Planner, Data Analyst, Execution, and Critic pipeline sequentially. Routes user input and dataset through each sub-agent in order and aggregates the final verified result.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "pipeline_status": "string",
+    "planner_result": {
+      "detected_language": "string",
+      "problem_summary": "string",
+      "has_dataset": "boolean",
+      "execution_plan": [
+        {
+          "step_number": "number",
+          "action": "string",
+          "target": "string",
+          "content": "string",
+          "expected_outcome": "string"
+        }
+      ],
+      "recommendations": "string"
+    },
+    "analyst_result": {
+      "analysis_summary": "string",
+      "has_data": "boolean",
+      "key_findings": [
+        {
+          "finding": "string",
+          "explanation": "string",
+          "importance": "string"
+        }
+      ],
+      "charts": [
+        {
+          "chart_type": "string",
+          "title": "string",
+          "x_axis_label": "string",
+          "y_axis_label": "string",
+          "data_points": [
+            {
+              "label": "string",
+              "value": "number"
+            }
+          ]
+        }
+      ],
+      "recommendations": [
+        "string"
+      ]
+    },
+    "execution_result": {
+      "execution_mode": "string",
+      "total_actions": "number",
+      "completed_actions": "number",
+      "failed_actions": "number",
+      "execution_log": [
+        {
+          "action_number": "number",
+          "action_type": "string",
+          "target": "string",
+          "status": "string",
+          "details": "string",
+          "error_message": "string"
+        }
+      ],
+      "summary": "string"
+    },
+    "critic_result": {
+      "verification_status": "string",
+      "total_verified": "number",
+      "success_count": "number",
+      "failure_count": "number",
+      "confidence_score": "number",
+      "verification_details": [
+        {
+          "action_number": "number",
+          "action_description": "string",
+          "verified": "boolean",
+          "issue": "string",
+          "retry_recommendation": "string"
+        }
+      ],
+      "final_summary": "string",
+      "retry_actions": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "pipeline_status": "sample string",
+    "planner_result": {
+      "detected_language": "sample string",
+      "problem_summary": "sample string",
+      "has_dataset": false,
+      "execution_plan": [
+        {
+          "step_number": 0,
+          "action": "sample string",
+          "target": "sample string",
+          "content": "sample string",
+          "expected_outcome": "sample string"
+        }
+      ],
+      "recommendations": "sample string"
+    },
+    "analyst_result": {
+      "analysis_summary": "sample string",
+      "has_data": false,
+      "key_findings": [
+        {
+          "finding": "sample string",
+          "explanation": "sample string",
+          "importance": "sample string"
+        }
+      ],
+      "charts": [
+        {
+          "chart_type": "sample string",
+          "title": "sample string",
+          "x_axis_label": "sample string",
+          "y_axis_label": "sample string",
+          "data_points": [
+            {
+              "label": "sample string",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "recommendations": [
+        "sample string"
+      ]
+    },
+    "execution_result": {
+      "execution_mode": "sample string",
+      "total_actions": 0,
+      "completed_actions": 0,
+      "failed_actions": 0,
+      "execution_log": [
+        {
+          "action_number": 0,
+          "action_type": "sample string",
+          "target": "sample string",
+          "status": "sample string",
+          "details": "sample string",
+          "error_message": "sample string"
+        }
+      ],
+      "summary": "sample string"
+    },
+    "critic_result": {
+      "verification_status": "sample string",
+      "total_verified": 0,
+      "success_count": 0,
+      "failure_count": 0,
+      "confidence_score": 0,
+      "verification_details": [
+        {
+          "action_number": 0,
+          "action_description": "sample string",
+          "verified": false,
+          "issue": "sample string",
+          "retry_recommendation": "sample string"
+        }
+      ],
+      "final_summary": "sample string",
+      "retry_actions": [
+        "sample string"
+      ]
+    }
+  }
+}
